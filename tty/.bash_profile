@@ -61,6 +61,7 @@ fi
 if command -v rg >/dev/null 2>&1; then
     export RIPGREP_CONFIG_PATH="${HOME}/.config/ripgrep/ripgrep.conf"
 fi
+export PROMPT_DIRECTORY="\W"
 #-------------------------------------------------------------------------------
 # Development environment
 #-------------------------------------------------------------------------------
@@ -87,6 +88,8 @@ if command -v chicken-install >/dev/null 2>&1; then
     export_maybe_path "${HOME}/.chicken/bin" \
         && export CHICKEN_INSTALL_REPOSITORY="$HOME/.chicken"
 fi
+export ANSIBLE_GALAXY_INIT_SKELETON="$HOME/.local/share/ansible/skeletons/role"
+export ANSIBLE_GALAXY_COLLECTION_SKELETON="$HOME/.local/share/ansible/skeletons/collection"
 #-------------------------------------------------------------------------------
 # Custom environment
 #-------------------------------------------------------------------------------
