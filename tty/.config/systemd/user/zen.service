@@ -1,0 +1,21 @@
+[Unit]
+Description=Zen Browser (Flatpak)
+Documentation=https://zen-browser.app/
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+Type=exec
+# Zen Browser doesn't use environment files like emacs, but keeping structure
+# EnvironmentFile=%h/.config/systemd/envs/zen.env (optional)
+ExecStart=flatpak run app.zen_browser.zen
+ExecStop=flatpak kill app.zen_browser.zen
+# TimeoutStartSec=180
+# RestartSec=10s
+# StartLimitInterval=60s
+# StartLimitBurst=3
+# Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

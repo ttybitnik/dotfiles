@@ -1,0 +1,5 @@
+include "%S/en_US.UTF-8/Compose"
+<dead_acute> <c> : "ç"
+<dead_acute> <C> : "Ç"
+<dead_acute> <s> : "ß"
+<dead_acute> <S> : "ẞ"
