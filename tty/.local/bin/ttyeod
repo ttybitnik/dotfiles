@@ -52,14 +52,14 @@ printf "** ROOT_CMD_ALIVE_PID: %d **\n" "$ROOT_CMD_ALIVE_PID"
 print_align_asterisk_box "Running cronaudit..."
 ttylog cronaudit
 
-print_align_asterisk_box "Running cronaide..."
-ttylog cronaide
+# print_align_asterisk_box "Running cronaide..."
+# ttylog cronaide
 
 print_align_asterisk_box "Running omni..."
 ttylog omni
 
-print_align_asterisk_box "Running cronbib..."
-ttylog cronbib
+# print_align_asterisk_box "Running cronbib..."
+# ttylog cronbib
 
 print_align_asterisk_box "Running crongit..."
 ttylog crongit
