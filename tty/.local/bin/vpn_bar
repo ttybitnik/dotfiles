@@ -2,7 +2,13 @@
 
 # Display the vpn status.
 
-vpn=$(networkctl list | grep "wireguard.*routable" | awk '{print $2}')
+readonly BACKEND="nmcli"
+
+if [[ $BACKEND == "networkctl" ]]; then
+    vpn=$(networkctl list | grep "wireguard.*routable" | awk '{print $2}')
+else
+    vpn=$(nmcli connection show --active | grep wireguard | awk '{print$1}')
+fi
 
 if [[ -n "$vpn" ]]; then
     printf " %s" "$vpn"

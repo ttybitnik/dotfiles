@@ -2,12 +2,17 @@
 
 # Display the wlan status.
 
-wlan=$(networkctl list | grep "wlan.*routable" | awk '{print $2}')
+readonly BACKEND="nmcli"
 
-if [[ -n "$wlan" ]]; then
-    # OPT(sed): E=regexp-extended
+if [[ $BACKEND == "networkctl" ]]; then
+    wlan=$(networkctl list | grep "wlan.*routable" | awk '{print $2}')
     ap=$(networkctl status "$wlan" \
              | grep "Wi-Fi" \
              | sed -E 's/.*Wi-Fi access point: ([^ ]+).*/\1/')
+else
+    ap=$(nmcli connection show --active | grep wifi | awk '{print$1}')
+fi
+
+if [[ -n "$ap" ]]; then
     printf " %s" "$ap"
 fi
