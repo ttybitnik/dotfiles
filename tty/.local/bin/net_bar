@@ -7,32 +7,39 @@ readonly CACHE_DIR="/run/user/$(id -u)/net_bar"
 
 update()
 {
+    local direction="$1"
     local sum=0
+    local i arg
+
     # OPT(read): r=no-backslashes
-    for arg; do
+    for arg in /sys/class/net/*/statistics/"$direction"; do
+        [[ -r "$arg" && -e "${arg%/statistics/*}/device" ]] || continue
         read -r i <"$arg"
         sum=$((sum + i))
     done
-    cache="$CACHE_DIR/${1##*/}"
 
+    local cache="$CACHE_DIR/$direction"
     local old=0
-    # OPT(read): r=no-backslashes
-    [[ -f "$cache" ]] && read -r old <"$cache"
+    local delta=0
 
-    if ((sum < old)); then
-        delta=$sum
-    else
-        delta=$((sum - old))
+    # OPT(read): r=no-backslashes
+    if [[ -f "$cache" ]]; then
+        read -r old <"$cache" || true
+        if ((sum < old)); then
+            delta="$sum"
+        else
+            delta=$((sum - old))
+        fi
     fi
 
-    printf "%d" "$sum" >"$cache"
+    printf "%d\n" "$sum" >"$cache"
     printf "%d" "$delta"
 }
 
 # OPT(mkdir): p=parents
 mkdir -p "$CACHE_DIR"
 
-rx=$(update /sys/class/net/[ew]*/statistics/rx_bytes)
-tx=$(update /sys/class/net/[ew]*/statistics/tx_bytes)
+rx=$(update "rx_bytes")
+tx=$(update "tx_bytes")
 
-printf " %4sB  %4sB\\n" "$(numfmt --to=iec "$rx")" "$(numfmt --to=iec "$tx")"
+printf " %4sB  %4sB\n" "$(numfmt --to=iec "$rx")" "$(numfmt --to=iec "$tx")"
