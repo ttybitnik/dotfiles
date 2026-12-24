@@ -68,7 +68,7 @@
 	// "timezone": "America/New_York",
 	"format": " {:%a, %d/%m/%y  %H:%M}",
 	"tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-	"format-alt": " {:%H:%M}",
+	"format-alt": " {:%H:%M}"
     },
     "cpu": {
 	"min-length": 6,
