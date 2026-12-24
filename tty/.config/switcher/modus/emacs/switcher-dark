@@ -1,3 +1,4 @@
+;;; switcher.el --- Switcher -*- lexical-binding: t -*-
 ;; (setq dashboard-startup-banner
 ;;       (expand-file-name "dashLogo_green.png" img-d/ttybitnik))
 (dashboard-refresh-buffer)

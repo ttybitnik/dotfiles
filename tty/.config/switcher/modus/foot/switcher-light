@@ -6,7 +6,7 @@
 
 # Modus Operandi Tinted
 
-[colors]
+[colors-dark]
 # alpha=0.95
 background=fbf7f0
 foreground=000000
@@ -43,7 +43,7 @@ urls=6f5500
 
 # Modus Vivendi Tinted
 
-[colors2]
+[colors-light]
 # alpha=0.95
 background=0d0e1c
 foreground=ffffff

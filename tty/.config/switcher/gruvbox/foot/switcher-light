@@ -6,7 +6,7 @@
 
 # Gruvbox - Light
 
-[colors]
+[colors-dark]
 background=fbf1c7
 foreground=3c3836
 regular0=fbf1c7
@@ -28,7 +28,7 @@ bright7=3c3836
 
 # Gruvbox - Dark
 
-[colors2]
+[colors-light]
 background=282828
 foreground=ebdbb2
 regular0=282828
