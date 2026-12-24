@@ -34,7 +34,7 @@ run_if_exists "apt" "$ROOT_CMD apt update"
 run_if_exists "apt" "$ROOT_CMD apt upgrade -y"
 
 # Fedora
-run_if_exists "dnf" "$ROOT_CMD dnf update -y"
+#run_if_exists "dnf" "$ROOT_CMD dnf update -y"
 
 # FreeBSD
 run_if_exists "pkg" "$ROOT_CMD pkg update"
