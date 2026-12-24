@@ -133,9 +133,9 @@ bindsym $mod+d exec flatpak run com.discordapp.Discord
 
 # TODO: Transform this into a script for maintainbility/toggle, like 'ttypip'.
 bindsym $mod+bracketright [con_mark="tty_pip"] splitv; \
-        [title="Picture-in-Picture"] floating disable, move to mark tty_pip, \
+        [title="[Pp]icture[- ][Ii]n[- ][Pp]icture"] floating disable, move to mark tty_pip, \
         resize set height 416 px, move up
-bindsym $mod+Control+bracketright [title="Picture-in-Picture"] floating enable, \
+bindsym $mod+Control+bracketright [title="[Pp]icture[- ][Ii]n[- ][Pp]icture"] floating enable, \
         sticky enable, resize set 320 180, move position 1575 815
 
 ### General ###
@@ -169,8 +169,10 @@ exec "sleep 5 && tmux send-keys -t t2 'ttyt02' C-m;"
 exec "sleep 6 && swaymsg workspace 1, focus floating;"
 
 ### Assign windows to workspaces ###
-for_window [title="Picture-in-Picture"] floating enable, sticky enable,  \
+for_window [title="[Pp]icture[- ][Ii]n[- ][Pp]icture"] floating enable, sticky enable, \
                resize set 320 180, move position 1575 815
+# for_window [title="Picture-in-Picture"] floating enable, sticky enable,  \
+               # resize set 320 180, move position 1575 815
 assign [class="Google-chrome"] workspace 3
 assign [class="Spotify"] workspace 4
 assign [class="discord"] workspace 5
